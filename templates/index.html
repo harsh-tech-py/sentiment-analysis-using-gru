@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sentiment Analysis using GRU</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Sentiment Analysis</h1>
+    <p class="subtitle">
+        Analyze the sentiment of any sentence using a trained GRU model.
+    </p>
+
+    <form action="/predict" method="POST">
+
+        <textarea
+                name="text"
+                rows="7"
+                placeholder="Type your text here..."
+                required>{{ text if text else "" }}</textarea>
+
+        <button type="submit">
+            Predict Sentiment
+        </button>
+
+    </form>
+
+    {% if sentiment %}
+
+    <div class="result">
+
+        <h2>Prediction Result</h2>
+
+        <p>
+            <strong>Input Text:</strong>
+        </p>
+
+        <div class="user-text">
+            {{ text }}
+        </div>
+
+        <p class="prediction">
+            <strong>Sentiment:</strong>
+
+            {% if "Positive" in sentiment %}
+                <span class="positive">{{ sentiment }}</span>
+            {% else %}
+                <span class="negative">{{ sentiment }}</span>
+            {% endif %}
+        </p>
+
+        <p class="confidence">
+            <strong>Confidence:</strong>
+            {{ confidence }}%
+        </p>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>
